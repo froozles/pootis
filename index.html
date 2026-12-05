@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming Soon</title>
+<title>pootis.cc</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; cursor: default; }
   body { background: #000; color: #fff; display: grid; place-items: center;
          font: 900 clamp(2rem, 8vw, 6rem)/1 system-ui, sans-serif; letter-spacing: .05em; }
-  /* full-page gate; hides COMING SOON until clicked */
   #enter { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; outline: none;
            background: #000; color: #fff; font: 700 clamp(1rem, 3vw, 1.5rem) system-ui, sans-serif;
            letter-spacing: .15em; cursor: pointer; }
@@ -41,13 +40,12 @@
   const chaser = document.getElementById('chaser');
   const splat = document.getElementById('splat');
   const worms = document.getElementById('worms');
-  const SPEED = 1.2; // px per frame
+  const SPEED = 1.2; 
   let mx = 0, my = 0, x = 0, y = 0, triggered = false;
 
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
 
-  // The click unlocks sound (browsers block audio until the visitor clicks), then the chase starts
-  // from just off-screen bottom-right.
+
   document.getElementById('enter').addEventListener('click', e => {
     e.currentTarget.remove();
     if (e.clientX || e.clientY) { mx = e.clientX; my = e.clientY; } // keyboard "clicks" have no position
@@ -58,7 +56,6 @@
     requestAnimationFrame(tick);
   });
 
-  // Plays a sound and resolves when it ends (or right away if it still can't play, so the sequence never stalls).
   function playSound(src) {
     return new Promise(resolve => {
       const a = new Audio(src);
@@ -75,7 +72,6 @@
     const dist = Math.hypot(dx, dy);
     if (dist > SPEED) { x += dx / dist * SPEED; y += dy / dist * SPEED; }
     chaser.style.transform = `translate(${x}px, ${y}px)`;
-    // caught when the cursor is inside the image box
     if (mx >= x && mx <= x + w && my >= y && my <= y + h) return caught();
     requestAnimationFrame(tick);
   }
